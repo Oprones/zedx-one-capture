@@ -11,7 +11,7 @@ find_package(sensor_msgs REQUIRED)
 find_package(OpenCV REQUIRED)
 
 # Build the upstream arguscapture library from ../lib when TegraMM is present
-add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../lib" "${CMAKE_CURRENT_BINARY_DIR}/arguscapture_build")
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../lib" "${CMAKE_CURRENT_BINARY_DIR}/arguscapture_build" EXCLUDE_FROM_ALL)
 
 add_executable(zedx_one_node src/zedx_one_node.cpp)
 target_compile_features(zedx_one_node PUBLIC cxx_std_17)
@@ -27,6 +27,11 @@ target_link_libraries(zedx_one_node
   arguscapture
   ${OpenCV_LIBRARIES}
   pthread
+)
+
+install(TARGETS
+  arguscapture
+  LIBRARY DESTINATION lib
 )
 
 install(TARGETS
